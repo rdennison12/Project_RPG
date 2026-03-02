@@ -1,32 +1,24 @@
-﻿using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using System;
+using UnityEngine;
 using RPG.Movement;
 using RPG.Combat;
+using RPG.Core;
 
 namespace RPG.Control
 {
     public class PlayerController : MonoBehaviour
     {
-        private InputAction mousePositionAction;
-        private InputAction mouseClickAction;
+        Health _health;
 
-        private void OnEnable()
+        private void Start()
         {
-            mousePositionAction = new InputAction(binding: "<Mouse>/position");
-            mousePositionAction.Enable();
-
-            mouseClickAction = new InputAction(binding: "<Mouse>/leftButton");
-            mouseClickAction.Enable();
+            _health = GetComponent<Health>();
         }
 
-        private void OnDisable()
-        {
-            mousePositionAction.Disable();
-            mouseClickAction.Disable();
-        }
 
         private void Update()
         {
+            if (_health.IsDead()) return;
             if (InteractWithCombat()) return;
             if (InteractWithMovement()) return;
         }
@@ -44,12 +36,14 @@ namespace RPG.Control
                     continue;
                 }
 
-                if (mouseClickAction.WasPressedThisFrame())
+                if (Input.GetMouseButton(0))
                 {
                     GetComponent<Fighter>().Attack(target.gameObject);
                 }
+
                 return true;
             }
+
             return false;
         }
 
@@ -59,18 +53,20 @@ namespace RPG.Control
             bool hasHit = Physics.Raycast(GetMouseRay(), out hit);
             if (hasHit)
             {
-                if (mouseClickAction.IsPressed())
+                if (Input.GetMouseButton(0))
                 {
                     GetComponent<Mover>().StartMoveAction(hit.point);
                 }
+
                 return true;
             }
+
             return false;
         }
 
         private Ray GetMouseRay()
         {
-            return Camera.main.ScreenPointToRay(mousePositionAction.ReadValue<Vector2>());
+            return Camera.main.ScreenPointToRay(Input.mousePosition);
         }
     }
 }

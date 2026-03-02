@@ -9,13 +9,16 @@ namespace RPG.Movement
         [SerializeField] Transform target;
 
         NavMeshAgent _navMeshAgent;
+        Health _health;
         private void Start()
         {
             _navMeshAgent = GetComponent<NavMeshAgent>();
+            _health = GetComponent<Health>();
         }
 
         void Update()
         {
+            _navMeshAgent.enabled = !_health.IsDead();
             
             UpdateAnimator();
         }

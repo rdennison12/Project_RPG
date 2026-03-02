@@ -45,9 +45,9 @@ namespace RPG.Combat
 
         private void TriggerAttack()
         {
-            // ReSharper disable once Unity.PerformanceAnalysis.InvokeInUpdate
+            // ReSharper disable once Unity.PreferAddressByIdToGraphicsParams
             GetComponent<Animator>().ResetTrigger("stopAttack");
-            // ReSharper disable once Unity.PerformanceAnalysis.InvokeInUpdate
+            // ReSharper disable once Unity.PreferAddressByIdToGraphicsParams
             GetComponent<Animator>().SetTrigger("attack");
         }
 
@@ -85,7 +85,9 @@ namespace RPG.Combat
 
         private void StopAttack()
         {
+            // ReSharper disable once Unity.PreferAddressByIdToGraphicsParams
             GetComponent<Animator>().ResetTrigger("attack");
+            // ReSharper disable once Unity.PreferAddressByIdToGraphicsParams
             GetComponent<Animator>().SetTrigger("stopAttack");
         }
     }
